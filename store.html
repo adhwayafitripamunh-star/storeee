@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>RDXSTORE - Jasa Game Roblox Fish It</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .title {
+            font-size: clamp(28px, 6vw, 42px);
+            font-weight: 900;
+            color: #00ffea;
+            text-shadow: 0 0 15px rgba(0, 255, 234, 0.5);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .title::before {
+            content: "🐟";
+            font-size: 40px;
+        }
+
+        .title::after {
+            content: "🎣";
+            font-size: 40px;
+        }
+
+        .subtitle {
+            font-size: clamp(16px, 3vw, 18px);
+            color: #a0fffb;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(0, 40, 60, 0.8), rgba(0, 20, 40, 0.9));
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(0, 212, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 255, 234, 0.2);
+            border-color: #00ffea;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #005073, #107dac);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.15);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            background: rgba(0, 30, 60, 0.7);
+        }
+
+        .card p {
+            color: #c0ffff;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: clamp(15px, 2.5vw, 16px);
+            min-height: 60px;
+        }
+
+        .card a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 12px 25px;
+            border: 2px solid #00ffea;
+            border-radius: 12px;
+            margin-top: auto;
+            background: linear-gradient(45deg, #0066ff, #00ccff);
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .card a:hover::before {
+            left: 100%;
+        }
+
+        .card a:hover {
+            color: #ffffff;
+            background: linear-gradient(45deg, #00ccff, #0066ff);
+            box-shadow: 0 0 20px rgba(0, 255, 234, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .label {
+            background: linear-gradient(to right, #0066ff, #00ffea);
+            color: #002244;
+            font-weight: 900;
+            text-align: center;
+            padding: 18px 15px;
+            font-size: clamp(18px, 3.5vw, 22px);
+            position: relative;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .label::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -10px;
+            height: 10px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #ff3366,
+                #ff3366 8px,
+                #00ffea 8px,
+                #00ffea 16px
+            );
+            z-index: 2;
+        }
+
+        /* Icons for each service */
+        .service-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 3;
+            border: 2px solid #00ffea;
+        }
+
+        /* Water ripple effect */
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to top, rgba(0, 212, 255, 0.3), transparent);
+        }
+
+        /* Fish hook animation */
+        .fish-hook {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        /* Loading animation - DISABLE DULU */
+        .card-image::before {
+            display: none; /* MATIKAN DULU ANIMASI LOADING */
+        }
+
+        /* Style untuk fallback image */
+        .fallback-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 60px;
+            color: white;
+            background: linear-gradient(45deg, #005073, #107dac);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .card {
+                min-height: 360px;
+            }
+            
+            .card-image {
+                height: 180px;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+            
+            .label {
+                padding: 15px 10px;
+            }
+            
+            .fallback-image {
+                font-size: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .card {
+                min-height: 340px;
+            }
+            
+            .card-image {
+                height: 160px;
+            }
+            
+            .title {
+                font-size: 24px;
+            }
+            
+            .title::before,
+            .title::after {
+                font-size: 30px;
+            }
+            
+            .card a {
+                padding: 15px 20px;
+                font-size: 15px;
+            }
+            
+            .fallback-image {
+                font-size: 40px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="title">RDXSTORE FISH IT</div>
+        <div class="subtitle">
+            Layanan joki terpercaya untuk game Roblox Fish It. Dapatkan ikan-ikan terbaik dengan bantuan profesional kami! Sekarang dengan menu baru Jual Coin via Mitos!
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- JOKI BOBBER dengan ikan di pancingan -->
+        <div class="card">
+            <div class="service-icon">🎣</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://static.promediateknologi.id/crop/0x0:0x0/1200x600/webp/photo/p1/183/2025/11/19/Screenshot_5391-1520557073.jpg" 
+                     alt="Ikan di Pancingan Bobber" 
+                     loading="lazy"
+                     crossorigin="anonymous">
+            </div>
+            <div class="card-content">
+                <p>Bobber terbaik untuk mendapatkan ikan besar di Fish It. Joki profesional siap membantu!</p>
+                <a href="https://adhwayafitripamunh-star.github.io/BAIT/jokibobbers.html" target="_blank">🎣 MASUK MENU BOBBER</a>
+            </div>
+            <div class="label">JOKI BOBBER</div>
+        </div>
+
+        <!-- JASA AFK dengan ikan di pancingan saat malam -->
+        <div class="card">
+            <div class="service-icon">⏰</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4t2ty2OxRsxHPf7x8SZViQrmdE2II06PXh26Xh2Xodw&s=10" 
+                     alt="Ikan di Pancingan AFK Malam" 
+                     loading="lazy"
+                     crossorigin="anonymous">
+            </div>
+            <div class="card-content">
+                <p>Fishing otomatis saat Anda tidur! Dapatkan ikan tanpa harus online 24 jam.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/afk/afk.html" target="_blank">⏰ MASUK MENU AFK</a>
+            </div>
+            <div class="label">JASA AFK</div>
+        </div>
+
+        <!-- JOKI RODS dengan ikan besar di pancingan -->
+        <div class="card">
+            <div class="service-icon">🎏</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0O5519JQemWR5DLQ4179IROSeONvPcr5P7Tu7Ebb3fcyHIH2iVo2uGIOh&s=10" 
+                     alt="Ikan Besar di Fishing Rod" 
+                     loading="lazy"
+                     crossorigin="anonymous">
+            </div>
+            <div class="card-content">
+                <p>Rods terkuat untuk ikan terbesar! Upgrade peralatan Anda sekarang.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/rod/joki%20rod.html" target="_blank">🎏 MASUK MENU RODS</a>
+            </div>
+            <div class="label">JOKI RODS</div>
+        </div>
+
+        <!-- JOKI KOIN dengan ikan menghasilkan koin -->
+        <div class="card">
+            <div class="service-icon">💰</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHqnYfxonA6RHkV9_S88FrJI8Hc5fxs2OUTw&usqp=CAU" 
+                     alt="Ikan Langka untuk Koin" 
+                     loading="lazy"
+                     crossorigin="anonymous">
+            </div>
+            <div class="card-content">
+                <p>Dapatkan koin maksimal dari setiap ikan! Joki koin tercepat di Fish It.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/coinn/coin.html" target="_blank">💰 MASUK MENU KOIN</a>
+            </div>
+            <div class="label">JOKI COIN</div>
+        </div>
+
+        <!-- JUAL COIN VIA MITOS - DENGAN FIX YANG LEBIH BAIK -->
+        <div class="card">
+            <div class="service-icon">💰</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image" id="mitos-image">
+                <!-- MENGGUNAKAN BASE64 IMAGE SEBAGAI FALLBACK -->
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt0ow10SjXYfFj5wDAO0elCRKw4bWCo6mu1g&usqp=CAU" 
+                     alt="Jual Coin via Mitos" 
+                     loading="eager">
+            </div>
+            <div class="card-content">
+                <p>Jual coin Anda dengan metode MITOS! Sistem trading aman dengan harga terbaik di pasaran.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/coinviamythic/mythic%20coin.html" target="_blank">💰 JUAL COIN VIA MITOS</a>
+            </div>
+            <div class="label">JUAL COIN MITOS</div>
+        </div>
+
+        <!-- SECRET TUMBAL dengan ikan rahasia -->
+        <div class="card">
+            <div class="service-icon">🔮</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://imgop.itemku.com/?url=https%3A%2F%2Fd1x91p7vw3vuq8.cloudfront.net%2Fitemku-upload%2F2025113%2Fh35ui7426yq34pf824s68m_thumbnail.jpg&w=1033&q=10" 
+                     alt="Ikan Rahasia Tumbal" 
+                     loading="lazy"
+                     crossorigin="anonymous">
+            </div>
+            <div class="card-content">
+                <p>Ikan rahasia dan tumbal eksklusif! Hanya untuk kolektor sejati.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/TUMBAL/SEC.html" target="_blank">🔮 MASUK MENU SECRET</a>
+            </div>
+            <div class="label">SECRET TUMBAL</div>
+        </div>
+
+        <!-- BATU ENCHANT dengan ikan enchant -->
+        <div class="card">
+            <div class="service-icon">💎</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOyKwcCaFIQV2izeghZUQiXmKSApKxfbFJB_sMIBd0bw&s=10" 
+                     alt="Ikan dengan Batu Enchant" 
+                     loading="lazy"
+                     crossorigin="anonymous">
+            </div>
+            <div class="card-content">
+                <p>Batu enchant untuk power up maksimal! Dapatkan dari ikan spesial.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/batu/batu.html" target="_blank">💎 MASUK MENU ENCHANT</a>
+            </div>
+            <div class="label">BATU ENCHANT</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Page loaded - starting image handling');
+        
+        // 1. MATIKAN ANIMASI LOADING DI AWAL
+        const imageContainers = document.querySelectorAll('.card-image');
+        imageContainers.forEach(container => {
+            container.classList.add('loaded');
+        });
+        
+        // 2. HANDLE IMAGES DENGAN CARA YANG LEBIH BAIK
+        const images = document.querySelectorAll('.card-image img');
+        
+        images.forEach((img, index) => {
+            console.log(`Processing image ${index + 1}:`, img.src.substring(0, 50) + '...');
+            
+            // Cek apakah gambar sudah loaded
+            if (img.complete) {
+                console.log(`Image ${index + 1} already loaded`);
+                img.parentElement.classList.add('loaded');
+                return;
+            }
+            
+            // Event listener untuk load success
+            img.addEventListener('load', function() {
+                console.log(`Image ${index + 1} loaded successfully`);
+                this.parentElement.classList.add('loaded');
+            });
+            
+            // Event listener untuk error
+            img.addEventListener('error', function() {
+                console.error(`Image ${index + 1} failed to load:`, this.src);
+                this.parentElement.classList.add('loaded');
+                
+                // Fallback untuk gambar yang gagal
+                const altText = this.alt.toLowerCase();
+                let fallbackHTML = '';
+                
+                if (altText.includes('mitos') || altText.includes('coin')) {
+                    fallbackHTML = '<div class="fallback-image">💰🎣</div>';
+                } else if (altText.includes('bobber')) {
+                    fallbackHTML = '<div class="fallback-image">🎣🐟</div>';
+                } else if (altText.includes('afk')) {
+                    fallbackHTML = '<div class="fallback-image">⏰🎣</div>';
+                } else if (altText.includes('rods')) {
+                    fallbackHTML = '<div class="fallback-image">🎏🐠</div>';
+                } else if (altText.includes('tumbal') || altText.includes('secret')) {
+                    fallbackHTML = '<div class="fallback-image">🔮🐡</div>';
+                } else if (altText.includes('enchant') || altText.includes('batu')) {
+                    fallbackHTML = '<div class="fallback-image">💎🐠</div>';
+                } else {
+                    fallbackHTML = '<div class="fallback-image">🐟🎣</div>';
+                }
+                
+                this.parentElement.innerHTML = fallbackHTML;
+            });
+            
+            // Force load dengan timeout
+            setTimeout(() => {
+                if (!img.parentElement.classList.contains('loaded')) {
+                    console.log(`Image ${index + 1} timeout - forcing fallback`);
+                    img.parentElement.classList.add('loaded');
+                    
+                    // Coba load ulang dengan teknik berbeda
+                    const newImg = new Image();
+                    newImg.src = img.src;
+                    newImg.onload = function() {
+                        img.src = this.src;
+                        img.parentElement.classList.add('loaded');
+                    };
+                    newImg.onerror = function() {
+                        // Jika masih gagal, gunakan fallback
+                        const altText = img.alt.toLowerCase();
+                        let fallbackHTML = '';
+                        
+                        if (alt
